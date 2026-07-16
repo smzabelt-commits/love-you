@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>I love you</title>
+	<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Playfair+Display&display=swap" rel="stylesheet">
+
+    <style>
+		body {
+			margin: 10px;
+			font-family: "Dancing Script", serif;
+			background: radial-gradient(circle, #ffffff 0%, #ffffff 60%, #f3c6cf 100%);
+			}
+		
+		.bild {
+			/* Punkt = wir sprechen Klassse an; hier: Klasse = bild; geschweifte Klammern = Eigenschaften der Klasse folgen */
+			display: block;
+			/* von Chatti, Bild bekommt eigenen Zeile = leichter formatierbar */
+			margin: 0 auto;
+			/* margin: oben/unten links/rechts = margin 0 oben/unten auto links/rechts */
+			width: 230px;
+			/* Breite des Bildes */
+			}
+		
+		.abstand {
+			margin-top: 100px;
+			/* Abstand zum oberen Bildschirmrand */
+			}
+		
+		main {
+			/* spricht den main Bereich an */
+			min-height: calc(100vh - 20px);;
+			/* Mindesthöhe, 100% des Fensters des Nutzers minus 20px Rand */ 
+			padding: 20px;
+			/* Innenabstand, 20px Abstand zum Main Rand nicht Bildschirmrand */
+			text-align: center;
+			/* Textausrichtung */
+			position: relative;
+			/* main ist der Bezugspunkt für alles was position: absolute hat */
+			border: 1px solid #D4AF37;
+			border-radius: 30px;
+			box-sizing: border-box;
+			}
+		
+		h1 {
+			/* spricht jede h1 an */
+			font-size: 40px;
+			margin-top: 80px;
+			/* Schriftgröße 40x */
+			}
+		
+		.buttons {
+			margin-top: 80px;
+			height: 200px;
+			position: relative;
+			/* wichtig, dass no nur im Button Bereich springt, Zeile 136 */
+			}
+
+		button {
+			font-family: "Playfair Display", serif;
+			font-size: 20px;
+			padding: 10px 25px;
+			margin: 10px;
+			border-radius: 20px;
+			/* Ecken abrunden */
+			cursor: pointer;
+			/* Maus wird wie zum Anklicken */
+			border: 1px solid #3B2A24;
+			}
+			
+		.speech {
+			display: none;
+			/* Sprechblase wird am Anafang versteckt */
+			position: absolute;
+			/* keine Ahnung, verstehe ich nicht, ist von Chatti */
+			background-color: #FCECEF;
+			/* der Sprechblase */
+			color: #3B2A24;
+			/* des Textes */
+			padding: 15px 25px;
+			border-radius: 30px;
+			font-size: 20px;
+			width: 125px;
+			right: 58%;
+			top: 50%;
+			transform: translateY(-50%);
+			/* Verschiebung nach oben um Hälfte der eigenen Höhe */
+			}
+			
+		.speech::after {
+			/* dass ich kein extra html für das Dreieck brauche sondern er das von speech nimmt */
+			content: "";
+			/* Pflicht nach ::after */
+			position: absolute;
+			right: -12px;
+			top: 50%;
+			border-width: 10px 0 10px 15px;
+			border-style: solid;
+			/* Rand sichtbar; ohne das kein Dreieck*/
+			border-color: transparent transparent transparent #FCECEF;
+			transform: translateY(-50%);
+			}
+			
+		.teddy-container {
+			position: relative;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			}
+			
+		#konfetti span {
+			position: fixed;
+			width: 10px;
+			height: 10px;
+			background-color: #D4AF37;
+			border-radius: 50%;
+			top: -10px;
+			animation: fallen 6s linear;
+			}
+
+		@keyframes fallen {
+			from {
+				transform: translateY(0);
+				opacity: 1;
+				}
+
+			to {
+				transform: translateY(100vh);
+				opacity: 0;
+				}
+			}
+			
+		.yes {
+			background-color: #F3C6CF;
+			color: #3B2A24;
+			margin-left: -90px;
+			}
+			
+		.no {
+			position: fixed;
+			transition: left 0.5s ease, top 0.5s ease;
+			z-index: 10;
+    		}
+			
+	</style>
+
+</head>
+<body>
+	<main>
+		<h1>
+			Do you still like me?
+		</h1>
+		
+		
+		<div class="teddy-container">
+			<div class="speech" id="speech">
+				Are you sure? 🥺
+			</div>
+			<img class="bild" src="teddy.jpg">
+		</div>
+		
+		<div class="buttons">
+			<button class="yes" onclick="jaGedrueckt()">YESSSSSS</button>
+			<button class="no" onclick="fliehen()">no</button>
+		</div>
+		<!-- div packt button yes und button no in Gruppe buttons -->
+	</main>
+	<script>
+		let sprueche = [
+			"Are you sure? 🥺",
+			"You wanna try again? 💕",
+			"Really? 🥺",
+			"I don't believe you 🤨",
+			"Think again... 🧸",
+			"You know you love me 🤭"
+			];
+		let letzterSpruch = "";
+		
+		let yesGroesse = 20;
+		
+		function fliehen() {
+			let button = document.querySelector(".no");
+
+let x = Math.random() * (window.innerWidth - 150);
+let y = Math.random() * (window.innerHeight - 80);
+
+button.style.left = x + "px";
+button.style.top = y + "px";
+			let speech = document.getElementById("speech");
+			let neuerSpruch;
+				do {
+					neuerSpruch = sprueche[Math.floor(Math.random() * sprueche.length)];
+				} while (neuerSpruch === letzterSpruch);
+				letzterSpruch = neuerSpruch;
+				speech.innerHTML = neuerSpruch;
+				speech.style.display = "block";
+			let yesButton = document.querySelector(".yes");
+				yesGroesse += 10;
+				yesButton.style.fontSize = yesGroesse + "px";
+			}
+			// von Chatti: keine Ahnung von JavaScript
+			
+		function jaGedrueckt() {
+			// Teddy antwortet
+			let speech = document.getElementById("speech");
+				speech.innerHTML = "I love you too 💕";
+				speech.style.display = "block";
+			// Buttons verschwinden
+			let buttons = document.querySelector(".buttons");
+				buttons.style.display = "none";
+			// Konfetti starten
+			konfetti();
+			}
+			
+		function konfetti() {
+			let box = document.getElementById("konfetti");
+			let interval = setInterval(function() {
+				let teil = document.createElement("span");
+					teil.style.left = Math.random() * 100 + "vw";
+					box.appendChild(teil);
+				// nach Ende der Animation wieder entfernen
+				setTimeout(function() {
+				teil.remove();
+				}, 6000);
+			}, 150);
+			// nach 10 Sekunden keine neuen mehr erzeugen
+			setTimeout(function() {
+				clearInterval(interval);
+			}, 10000);
+		}
+			
+	</script>
+	<div id="konfetti"></div>
+</body>
+</html>
+
+<!--
+Kommentare:
+
+HTML (body): wie dieser hier
+CSS (style): /* */
+JavaScript (script): //
+-->
